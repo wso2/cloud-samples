@@ -97,7 +97,7 @@ Serves `POST /chat` on port `8000` (`{"message", "session_id"}` in, `{"response"
 
 | Env var | Required | Purpose |
 |---|---|---|
-| `PRODUCTS_MCP_URL` | Yes | The MCP gateway URL plus `/mcp` |
+| `PRODUCTS_MCP_URL` | Yes, to answer product questions | The MCP gateway URL plus `/mcp`. Without it the agent still starts, and answers that the product catalog isn't connected yet. |
 | `MCP_API_KEY` or `PRODUCTS_MCP_API_KEY` | When the MCP gateway checks keys | Sent as `X-API-Key`. Store it as a secret |
 | `LLM_PROVIDER_URL`, and `LLM_PROVIDER_KEY` or `LLM_PROVIDER_API_KEY` | When `USE_LLM_PROVIDER=true` | Injected by Agent Management from the bound LLM provider |
 | `LLM_PROVIDER_PROVIDER` or `LLM_PROVIDER` | No, default `anthropic` | The provider's template: `anthropic`, `openai`, `gemini` or `mistralai`. Injected by Agent Management |
