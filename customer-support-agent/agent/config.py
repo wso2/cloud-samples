@@ -84,9 +84,7 @@ class Config:
     use_llm_provider: bool
     # The bound provider's Agent Management template, such as anthropic or openai.
     llm_provider: str
-    # Unset until the LLM provider is bound: Agent Manager adds it, with the key, once the provider
-    # is attached. The agent starts without it and says it isn't connected.
-    llm_provider_url: str | None
+    llm_provider_url: str
     llm_provider_key: str
     anthropic_api_key: str
     model: str
@@ -101,7 +99,6 @@ class Config:
         max_tokens = _env("MAX_TOKENS", "16000")
         if not max_tokens.isdigit() or int(max_tokens) < 1:
             raise RuntimeError("MAX_TOKENS must be a positive whole number")
-        llm_url = os.environ.get("LLM_PROVIDER_URL") if use_provider else None
         return cls(
             products_mcp_url=_validate_url("PRODUCTS_MCP_URL", url)
             if (url := os.environ.get("PRODUCTS_MCP_URL"))
@@ -110,9 +107,10 @@ class Config:
             use_llm_provider=use_provider,
             llm_provider=provider,
             # Injected by Agent Manager when an LLM provider is bound to the agent.
-            llm_provider_url=_validate_url("LLM_PROVIDER_URL", llm_url) if llm_url else None,
-            # Agent Manager sets the key with the URL, so a URL without one is a broken binding.
-            llm_provider_key=_env_any("LLM_PROVIDER_KEY", "LLM_PROVIDER_API_KEY") if llm_url else "",
+            llm_provider_url=_validate_url("LLM_PROVIDER_URL", _env("LLM_PROVIDER_URL"))
+            if use_provider
+            else "",
+            llm_provider_key=_env_any("LLM_PROVIDER_KEY", "LLM_PROVIDER_API_KEY") if use_provider else "",
             # Local runs without Agent Manager only.
             anthropic_api_key=_env("ANTHROPIC_API_KEY") if not use_provider else "",
             model=_env("MODEL", DEFAULT_MODELS[provider]),
