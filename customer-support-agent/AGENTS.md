@@ -46,9 +46,9 @@ Check these with reads. If one fails, stop, say why, and create nothing.
 
 ### When it is done
 
-When the agent is running, send it one chat message, "Is the Trailblazer jacket in stock in size M?", and show the user its reply. Then tell the user how to keep chatting with it.
+When the agent is running, tell the user it is ready, and give them a question to ask it: "Is the Trailblazer jacket in stock in size M?".
 
-After that, suggest two next steps: open the trace of that question in Agent Management, and add a guardrail to the LLM provider.
+Then suggest two next steps: open the trace of that question in Agent Management, and add a guardrail to the LLM provider.
 
 ## Code
 
