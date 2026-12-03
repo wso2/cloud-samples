@@ -24,6 +24,8 @@ logging.basicConfig(level=logging.INFO)
 log = logging.getLogger("customer-support-agent")
 
 CONFIG = Config.from_env()
+if CONFIG.use_llm_provider and not CONFIG.llm_provider_url:
+    log.info("LLM_PROVIDER_URL is not set yet: chats answer that the LLM provider isn't connected until it is")
 if not CONFIG.products_mcp_url:
     log.info("PRODUCTS_MCP_URL is not set yet: chats answer that the product catalog isn't connected until it is")
 
@@ -129,7 +131,10 @@ def chat(req: ChatRequest) -> ChatResponse:
 
     session_id = req.session_id or str(uuid.uuid4())
 
-    # Not bound to the products MCP server yet: nothing failed, so nothing is logged as an error.
+    # Not bound to the LLM provider or the products MCP server yet: nothing failed, so nothing is
+    # logged as an error.
+    if CONFIG.use_llm_provider and not CONFIG.llm_provider_url:
+        raise HTTPException(status_code=503, detail="LLM provider not connected yet")
     if not CONFIG.products_mcp_url:
         raise HTTPException(status_code=503, detail="product catalog not connected yet")
 

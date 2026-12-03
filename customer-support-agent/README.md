@@ -35,8 +35,8 @@ the longest, and runs while you deploy the integrations.
 ### 1. Create the agent
 
 In Agent Management, create a platform-hosted Python agent from this repository: app path `/customer-support-agent/agent`, Python 3.11,
-default chat interface. Its first build and deploy start on their own. You connect it to the MCP server and an LLM
-provider in step 4.
+default chat interface. Its first build and deploy start on their own. It starts without the MCP server and an LLM
+provider, and answers that they aren't connected yet; you connect them in step 4.
 
 ### 2. Deploy the Products API
 
@@ -109,7 +109,7 @@ Serves `POST /chat` on port `8000` (`{"message", "session_id"}` in, `{"response"
 |---|---|---|
 | `PRODUCTS_MCP_URL` | Yes, to answer product questions | The MCP gateway URL plus `/mcp`. Without it the agent still starts, and answers that the product catalog isn't connected yet. |
 | `MCP_API_KEY` or `PRODUCTS_MCP_API_KEY` | When the MCP gateway checks keys | Sent as `X-API-Key`. Store it as a secret |
-| `LLM_PROVIDER_URL`, and `LLM_PROVIDER_KEY` or `LLM_PROVIDER_API_KEY` | When `USE_LLM_PROVIDER=true` | Injected by Agent Management from the bound LLM provider |
+| `LLM_PROVIDER_URL`, and `LLM_PROVIDER_KEY` or `LLM_PROVIDER_API_KEY` | When `USE_LLM_PROVIDER=true`, to answer | Injected by Agent Management from the bound LLM provider. Without them the agent still starts, and answers that the LLM provider isn't connected yet. |
 | `LLM_PROVIDER_PROVIDER` or `LLM_PROVIDER` | No, default `anthropic` | The provider's template: `anthropic`, `openai`, `gemini` or `mistralai`. Injected by Agent Management |
 | `USE_LLM_PROVIDER` | No, default `true` | `false` for a local run straight against Anthropic |
 | `ANTHROPIC_API_KEY` | When `USE_LLM_PROVIDER=false` | Local runs only |
