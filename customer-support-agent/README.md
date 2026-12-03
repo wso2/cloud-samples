@@ -61,7 +61,9 @@ When the agent's first deploy is done and the MCP proxy is `Deployed`:
 1. Attach the MCP proxy from step 3 with the configuration name `PRODUCTS_MCP`, so the env vars are
    `PRODUCTS_MCP_URL` and `PRODUCTS_MCP_API_KEY`.
 2. Attach an Anthropic, OpenAI, Gemini or Mistral LLM provider with the configuration name `LLM_PROVIDER`, so the env
-   vars are `LLM_PROVIDER_URL`, `LLM_PROVIDER_API_KEY` and `LLM_PROVIDER_PROVIDER`.
+   vars are `LLM_PROVIDER_URL`, `LLM_PROVIDER_API_KEY` and `LLM_PROVIDER_PROVIDER`. If the provider isn't Anthropic,
+   check that the agent's environment now has `LLM_PROVIDER_PROVIDER`. If it doesn't, this Agent Management version
+   doesn't pass the provider's type yet: attach an Anthropic provider instead.
 3. Deploy the agent again, then open **Try It** and ask, for example, "Is the Trailblazer jacket in stock in size M?".
 
 ## Products API
