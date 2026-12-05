@@ -29,32 +29,42 @@ read-only.
 
 ## Deploy on Choreo Cloud
 
-Deploy all three into the same project, to Development, in this order.
+Deploy all three into the same project, to Development, in this order. The agent comes first: its first build takes
+the longest, and runs while you deploy the integrations.
 
-### 1. Deploy the Products API
+### 1. Create the agent
+
+In Agent Management, create a platform-hosted Python agent from this repository: app path `/customer-support-agent/agent`, Python 3.11,
+default chat interface. Its first build and deploy start on their own. You connect it to the MCP server and an LLM
+provider in step 4.
+
+### 2. Deploy the Products API
 
 In Integration, create an integration from this repository: REST API, path `customer-support-agent/products-api`, WSO2 Integrator
 runtime. Deploy it.
 
-### 2. Deploy the MCP server
+### 3. Deploy the MCP server
 
 Create another integration from this repository: type `mcp-server`, path `customer-support-agent/products-mcp`, WSO2 Integrator runtime.
-It needs no environment variables. Build it, then connect it to the API before you deploy it:
+It needs no environment variables. Build it, then link it to the API before you deploy it:
 
 1. In its **Configure** form, link the `productsApiUrl` configurable to the Products API's endpoint. The MCP server
    then calls the API inside the project, with no gateway and no API key, and the platform keeps the address up
    to date.
-2. Deploy it. Agent Management adds it as an MCP proxy on its gateway.
+2. Deploy it. Agent Management adds it as an MCP proxy on its gateway. Wait until the proxy is `Deployed` in
+   Development.
 
-### 3. Deploy the agent
+### 4. Connect the agent
 
-In Agent Management, create a platform-hosted Python agent from this repository: app path `/customer-support-agent/agent`, Python 3.11,
-default chat interface. Then:
+When the agent's first deploy is done and the MCP proxy is `Deployed`:
 
-1. Bind an Anthropic, OpenAI, Gemini or Mistral LLM provider with the configuration name `LLM_PROVIDER`, so the env vars are
-   `LLM_PROVIDER_URL`, `LLM_PROVIDER_API_KEY` and `LLM_PROVIDER_PROVIDER`.
-2. Bind the MCP proxy from step 2, with the env var names `PRODUCTS_MCP_URL` and `MCP_API_KEY`.
-3. Deploy, then open **Try It** and ask, for example, "Is the Trailblazer jacket in stock in size M?".
+1. Attach the MCP proxy from step 3 with the configuration name `PRODUCTS_MCP`, so the env vars are
+   `PRODUCTS_MCP_URL` and `PRODUCTS_MCP_API_KEY`.
+2. Attach an Anthropic, OpenAI, Gemini or Mistral LLM provider with the configuration name `LLM_PROVIDER`, so the env
+   vars are `LLM_PROVIDER_URL`, `LLM_PROVIDER_API_KEY` and `LLM_PROVIDER_PROVIDER`. If the provider isn't Anthropic,
+   check that the agent's environment now has `LLM_PROVIDER_PROVIDER`. If it doesn't, this Agent Management version
+   doesn't pass the provider's type yet: attach an Anthropic provider instead.
+3. Deploy the agent again, then open **Try It** and ask, for example, "Is the Trailblazer jacket in stock in size M?".
 
 ## Products API
 
