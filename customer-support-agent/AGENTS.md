@@ -14,7 +14,7 @@ Deploy all three into the project that the user chose, to the Development enviro
 
 ### First, tell the user what you build
 
-Before any platform call, say only this, with the project name filled in. Don't add to it, and don't say a plan after it.
+Before any platform call, write this to the user, word for word, with the project name filled in. It is the text of your reply, which the user reads; your own reasoning does not reach them. Don't add to it, and don't say a plan after it.
 
 > I'll deploy the Customer Support Agent to **{project}**. It answers questions about products, stock and store policies with live data, and is ready in about 15 minutes.
 >
