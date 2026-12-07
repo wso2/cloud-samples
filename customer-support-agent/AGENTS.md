@@ -12,24 +12,22 @@ Customer Support Agent (Agent Management) ──▶ gateway (MCP proxy) ──�
 
 Deploy all three into the project that the user chose, to the Development environment. Repository: `https://github.com/wso2/cloud-samples`, branch `master`. The sample is in the `customer-support-agent` folder, so every path below starts with it. Use these values as they are. Don't ask the user for the repository, the branch or a folder.
 
-### First, tell the user what you build
-
-Once you know the project, and before the checks below, write this to the user, word for word, with the project name filled in. It is the text of your reply, which the user reads; your own reasoning does not reach them. Don't add to it, and don't say a plan after it.
-
-> I'll deploy the Customer Support Agent to **{project}**. It answers questions about products, stock and store policies with live data, and is ready in about 15 minutes.
->
-> - **Customer Support Agent**: the AI agent you chat with.
-> - **Products MCP server**: the tools the agent uses to look up products and stock.
-> - **Products API**: the store data behind those tools.
-
-Then show the architecture diagram (`docs/architecture-light.svg`, or `docs/architecture-dark.svg` on a dark background, in this folder), and start.
-
 ### Before you create anything
 
 Check these with reads. If one fails, stop, say why, and create nothing.
 - Agent Management and Integration are available to this organization.
 - The organization has an LLM provider for Anthropic, OpenAI, Gemini or Mistral: list the organization's LLM providers. If it has several, ask which to use. If it has none, have the user add one now, without the API key passing through you, and continue when it is usable. Azure OpenAI, Azure AI Foundry and AWS Bedrock providers don't work with this sample.
 - The names `products-api`, `products-mcp` and `customer-support-agent` are free in the project. If one is taken, ask the user for a different name and create it with that name.
+
+### Then tell the user what you build, and wait
+
+Before you create anything, end your turn with a message that tells the user, in a few lines of your own:
+
+- You deploy the Customer Support Agent to the project they chose. It answers questions about products, stock and store policies with live data.
+- Its three parts: the **Customer Support Agent**, the AI agent they chat with; the **Products MCP server**, the tools the agent uses to look up products and stock; and the **Products API**, the store data behind those tools.
+- It is ready in about 15 minutes.
+
+Show the architecture diagram in the same message (`docs/architecture-light.svg`, or `docs/architecture-dark.svg` on a dark background, in this folder). Close the message with a check's question when one is left, such as which LLM provider, or else ask whether to start. Start once the user answers. When the project already holds parts of the sample, skip this message and continue from the first step that is not done.
 
 ### Steps
 
