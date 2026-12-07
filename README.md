@@ -1,6 +1,6 @@
 # Choreo Cloud samples
 
-Each folder is one sample, with its own `README.md` and an `AGENTS.md` that tells Choreo Agent how to deploy it.
+Each folder is one sample, with its own `README.md` and an `AGENTS.md` that tells an AI agent, such as Choreo Agent or a coding agent, how to deploy it.
 
 | Sample | What it shows |
 |---|---|
