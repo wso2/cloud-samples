@@ -54,7 +54,7 @@ Each step ends with a **Done when** line: what the platforms show once that step
 
 ### When it is done
 
-When the agent is running, tell the user it is ready, and give them a question to ask it: "Is the Trailblazer jacket in stock in size M?".
+When the agent is running, tell the user it is ready. Give them the link to the agent's Try It page and, where your tool has one, the command that chats with the agent, with a question to ask it: "Is the Trailblazer jacket in stock in size M?".
 
 Then suggest two next steps: open the trace of that question in Agent Management, and add a guardrail to the LLM provider.
 
